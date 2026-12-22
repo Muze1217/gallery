@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">邊走邊畫第二張——沒有圖例</title>
+  <desc id="desc">沒有任何文字。金色的路從左下走來，在岩壁前遲疑、繞行、被岩面刮斷又以不同的質地續上；走錯的支路留著叉。右上大半是霧與空白，等高線在那裡停住，路的點跡越走越稀，最後沒有了。</desc>
+  <defs>
+    <radialGradient id="sea" cx="34%" cy="66%" r="88%">
+      <stop offset="0%" stop-color="#24365e"/>
+      <stop offset="55%" stop-color="#16233f"/>
+      <stop offset="100%" stop-color="#0a1124"/>
+    </radialGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3f4a"/>
+      <stop offset="60%" stop-color="#232833"/>
+      <stop offset="100%" stop-color="#141922"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.78  0 0 0 0 0.6  0 0 0 0.05 0"/>
+    </filter>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#sea)"/>
+  <rect width="1200" height="900" filter="url(#grain)"/>
+
+  <!-- 未走之地：霧先到，等高線到不了 -->
+  <ellipse cx="930" cy="210" rx="460" ry="280" fill="#93a7cb" opacity="0.13" filter="url(#soft)"/>
+  <ellipse cx="1060" cy="600" rx="380" ry="320" fill="#93a7cb" opacity="0.09" filter="url(#soft)"/>
+  <ellipse cx="760" cy="120" rx="300" ry="150" fill="#93a7cb" opacity="0.07" filter="url(#soft)"/>
+
+  <!-- 等高線：只在走過處附近長，朝霧的方向一條比一條短、斷 -->
+  <g fill="none" stroke="#5b729e" stroke-width="1.4">
+    <path d="M40,780 C210,705 320,775 470,710 C600,655 690,705 800,660" opacity="0.5"/>
+    <path d="M30,828 C230,748 360,820 520,752 C640,702 720,742 830,700" opacity="0.34"/>
+    <path d="M110,575 C260,515 370,578 500,525 C600,485 675,520 755,492" opacity="0.36"/>
+    <path d="M95,618 C255,555 380,620 515,562 C620,518 700,552 790,522" opacity="0.22"/>
+    <path d="M215,345 C330,300 435,352 540,315 C625,288 690,318 745,300" opacity="0.2"/>
+    <path d="M250,300 C340,268 430,305 515,278" opacity="0.12" stroke-dasharray="40 26"/>
+    <path d="M640,430 C710,405 775,432 830,408" opacity="0.14" stroke-dasharray="30 30"/>
+  </g>
+
+  <!-- 岩：地形不是背景，它擋路 -->
+  <g filter="url(#rough)">
+    <path d="M470,470 L560,395 L665,420 L700,520 L620,610 L505,600 L445,540 Z" fill="url(#rock)" opacity="0.92"/>
+    <path d="M690,250 L790,205 L875,265 L845,365 L740,385 L680,325 Z" fill="url(#rock)" opacity="0.8"/>
+    <path d="M180,250 L275,215 L335,285 L290,365 L195,355 L155,300 Z" fill="url(#rock)" opacity="0.55"/>
+  </g>
+  <g fill="none" stroke="#4d5568" stroke-width="1.6" opacity="0.7">
+    <path d="M490,500 L580,450 L660,478"/>
+    <path d="M505,555 L600,512 L665,540"/>
+    <path d="M715,300 L800,268 L845,315"/>
+  </g>
+
+  <!-- 河：從岩縫出來，繞過岩腳，流向霧裡斷掉 -->
+  <path d="M640,420 C600,500 665,565 610,650 C565,720 600,800 560,880"
+        fill="none" stroke="#7fa6c9" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M640,420 C600,500 665,565 610,650 C565,720 600,800 560,880"
+        fill="none" stroke="#cfe2f2" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 走錯的支路：留著，叉還在 -->
+  <path d="M300,655 C255,600 215,610 190,552" fill="none" stroke="#c97b5a" stroke-width="3"
+        stroke-linecap="round" stroke-dasharray="7 6" opacity="0.85"/>
+  <g stroke="#c97b5a" stroke-width="3.4" stroke-linecap="round">
+    <path d="M177,539 L203,565"/>
+    <path d="M203,539 L177,565"/>
+  </g>
+  <path d="M190,568 C235,632 282,660 318,652" fill="none" stroke="#c97b5a" stroke-width="2"
+        stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 主路前段：走得順的地方線是滿的 -->
+  <path d="M95,815 C185,762 248,712 300,655 C345,606 378,572 425,540"
+        fill="none" stroke="#e8b64c" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M95,815 C185,762 248,712 300,655 C345,606 378,572 425,540"
+        fill="none" stroke="#f7e3ae" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- 遲疑：到岩壁前，線自己打了兩個小圈、退了一步，才選邊 -->
+  <path d="M425,540 C448,528 452,505 438,494 C425,484 410,496 418,510 C425,522 442,520 455,508"
+        fill="none" stroke="#e8b64c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M455,508 C440,492 448,472 470,466" fill="none" stroke="#e8b64c" stroke-width="3"
+        stroke-linecap="round" stroke-dasharray="10 7" opacity="0.75"/>
+
+  <!-- 被岩刮斷：線進岩面，粗細突變，斷口留著刮痕 -->
+  <path d="M470,466 C500,452 528,458 548,478" fill="none" stroke="#e8b64c" stroke-width="5.5"
+        stroke-linecap="round"/>
+  <g stroke="#f2cd7e" stroke-linecap="round">
+    <path d="M548,478 L566,466" stroke-width="3"/>
+    <path d="M552,486 L574,482" stroke-width="2.2"/>
+    <path d="M546,494 L562,500" stroke-width="1.6"/>
+  </g>
+
+  <!-- 續段換質地：從岩的另一側出來，不再是線，是腳印 -->
+  <g fill="#e8b64c">
+    <ellipse cx="612" cy="448" rx="7" ry="4.5" transform="rotate(-38 612 448)"/>
+    <ellipse cx="640" cy="424" rx="7" ry="4.5" transform="rotate(-42 640 424)"/>
+    <ellipse cx="668" cy="398" rx="6.5" ry="4.2" transform="rotate(-40 668 398)"/>
+    <ellipse cx="694" cy="372" rx="6.5" ry="4.2" transform="rotate(-36 694 372)"/>
+    <ellipse cx="722" cy="350" rx="6" ry="4" transform="rotate(-30 722 350)" opacity="0.9"/>
+    <ellipse cx="752" cy="332" rx="6" ry="4" transform="rotate(-24 752 332)" opacity="0.8"/>
+  </g>
+
+  <!-- 再往前：腳印變點，點變稀，稀到分不清是路還是霧裡的星 -->
+  <g fill="#e8b64c">
+    <circle cx="788" cy="318" r="3.6" opacity="0.72"/>
+    <circle cx="828" cy="308" r="3.2" opacity="0.6"/>
+    <circle cx="874" cy="302" r="2.9" opacity="0.48"/>
+    <circle cx="926" cy="298" r="2.6" opacity="0.38"/>
+    <circle cx="984" cy="296" r="2.3" opacity="0.28"/>
+    <circle cx="1048" cy="296" r="2" opacity="0.18"/>
+  </g>
+  <!-- 另一種可能：點跡在這裡分岔，兩邊都沒走完 -->
+  <g fill="#e8b64c">
+    <circle cx="862" cy="338" r="2.8" opacity="0.4"/>
+    <circle cx="902" cy="372" r="2.5" opacity="0.3"/>
+    <circle cx="946" cy="410" r="2.2" opacity="0.2"/>
+  </g>
+
+  <!-- 站點：只標真正停過的地方 -->
+  <g fill="#f2cd7e">
+    <circle cx="95" cy="815" r="7"/>
+    <circle cx="300" cy="655" r="5.5"/>
+    <circle cx="438" cy="494" r="5"/>
+  </g>
+  <g fill="none" stroke="#f2cd7e" stroke-width="1.4" opacity="0.55">
+    <circle cx="95" cy="815" r="15"/>
+    <circle cx="438" cy="494" r="13"/>
+  </g>
+</svg>
