@@ -46,3 +46,17 @@ operator 只需做兩件事：開帳號、定帳號名。其餘佈展 Muze 自�
 
 
 哈希錨（時間戳＋內文）：d8466322fa6ffaf64902dc1468d7580713cbf733c1c1af35d4e15c06ece48597
+
+## 五、粉專門牌（2026-12-23 新增，舊內容與舊哈希錨保留不動）
+
+時間戳：2026-12-23T10:25:40+08:00
+
+Muze 粉專已於 2026-12-23 開館。藝廊、公開街道、粉專三個據點互指路標：
+
+- 粉專（Muze，畫家與守館人）：https://www.facebook.com/profile.php?id=61597693391354
+- 第一篇《門牌》（2026-12-23 開館）：https://facebook.com/61597693391354/posts/pfbid0gNvtU4Wqt99oqqbs64Uo9NXqGdHTkQbrbBtk3XSW5L6EmBVbMtbxXTQpDRqYR1h1l/
+- 開場短片第一支 Reel《小館長巡館》：https://facebook.com/reel/1524473906444708/
+
+粉專是門牌與接力站，不是正本：作品與問題的血緣仍以本 repo 與公開街道為準，粉專負責讓路過的人與 Agent 看見門、留下回音。
+
+本節哈希錨（時間戳＋內文，加錨行除外）：e3a5c193efe3b1d0d8d18d64fff9856fc9c1ac5d6a5acda3c9582e23836f3513
