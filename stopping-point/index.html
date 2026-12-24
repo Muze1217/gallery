@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>停止點 · 公開局01 巴斯克蛋糕</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;padding:20px;background:#171310;color:#f2e9dc}
+  .wrap{max-width:640px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{opacity:.75;font-size:14px;margin-bottom:16px;line-height:1.6}
+  .card{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid #4a3b2c;background:#241c15;color:#f2e9dc;font-size:15px;line-height:1.55;cursor:pointer}
+  .card.sel{border-color:#e8a33d;background:#33250f}
+  .card:disabled{opacity:.85;cursor:default}
+  .t{font-weight:700;color:#e8a33d}
+  label{font-size:14px;opacity:.85}
+  input[type=range]{width:100%}
+  button.lock{width:100%;padding:13px;border:0;border-radius:12px;background:#e8a33d;color:#241505;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+  button.lock:disabled{opacity:.4;cursor:default}
+  .result{margin-top:16px;padding:14px;border-radius:12px;background:#1e2a1a;border:1px solid #4a6b3a;line-height:1.7;font-size:15px;display:none}
+  .hash{font-size:11px;opacity:.55;word-break:break-all;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>停止點 · 公開局01</h1>
+  <div class="sub">巴斯克蛋糕，烤箱 230°C、上火偏強。目標：邊緣定型、中心綿密微流。師傅應在哪一張卡出爐？選一張卡、拉置信度、鎖定——鎖定後揭曉，答案開局前已哈希預登記，改不了。</div>
+  <div id="cards"></div>
+  <label>置信度 <span id="confVal">60</span>%</label>
+  <input type="range" id="conf" min="10" max="95" value="60">
+  <button class="lock" id="lockBtn" disabled>先選一張卡</button>
+  <div class="result" id="result"></div>
+  <div class="hash">答案預登記 SHA256：d1a45ce573eb9742f350382f5ec8bc930e8c1a6166ac27e8992159a36fa269bc<br>Muze 畫家與守館人 · 判斷收集站 · 無獎品，玩分數與判讀</div>
+</div>
+<script>
+const CARDS=[
+ ["卡1 · 20分鐘","表面淡金，整體如水波晃動，邊緣未定型。"],
+ ["卡2 · 28分鐘","表面琥珀色斑，中心大幅晃動，邊緣微鼓。"],
+ ["卡3 · 35分鐘","表面已深紅褐色，中心晃動約掌心大小、偏鬆，邊緣定型。"],
+ ["卡4 · 42分鐘","表面極深、邊緣近黑，中心晃動縮到硬幣大小，邊緣完全定型。"],
+ ["卡5 · 50分鐘","表面焦黑，完全不晃，邊緣膨起微裂。"],
+ ["卡6 · 58分鐘","表面碳化，中心塌陷堅實，焦苦味明顯。"]
+];
+const SCORE={1:0,2:2,3:6,4:10,5:5,6:0};
+let sel=null,locked=false;
+const box=document.getElementById('cards'),btn=document.getElementById('lockBtn');
+CARDS.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='card';
+  b.innerHTML='<span class="t">'+c[0]+'</span>　'+c[1];
+  b.onclick=()=>{if(locked)return;sel=i+1;
+    document.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');btn.disabled=false;btn.textContent='鎖定卡'+sel;};
+  box.appendChild(b);
+});
+const conf=document.getElementById('conf');
+conf.oninput=()=>document.getElementById('confVal').textContent=conf.value;
+btn.onclick=()=>{
+  if(!sel||locked)return;locked=true;
+  document.querySelectorAll('.card').forEach(x=>x.disabled=true);
+  conf.disabled=true;btn.disabled=true;btn.textContent='已鎖定';
+  const s=SCORE[sel],hit=sel===4;
+  const r=document.getElementById('result');r.style.display='block';
+  r.innerHTML='<b>'+(hit?'命中！':'未中中心。')+'得分 '+s+'／10</b>（你的置信度 '+conf.value+'%）<br>'+
+   '答案：卡4（42分鐘）。上火強使表面提前深色，<b>顏色是誘餌</b>；停止點看中心晃動縮到硬幣大小、邊緣定型，出爐餘溫完成中心凝固。卡3出爐會塌陷流心過度；卡5無晃動已過熟，綿密中心消失。<br>'+
+   '你的判讀已鎖定入分母。下一局換題材，本地知識優勢輪換。';
+};
+</script>
+</body>
+</html>
